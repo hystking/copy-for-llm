@@ -1,0 +1,19 @@
+{
+  "name": "copy-for-llm",
+  "version": "1.0.0",
+  "description": "getCleanHTML機能を使用してWebページのテキストをLLMに適した形式でコピーできるChrome拡張機能です。",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit",
+    "package": "./build-package.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/chrome": "^0.1.3",
+    "typescript": "^5.9.2"
+  }
+}
