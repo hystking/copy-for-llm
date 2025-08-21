@@ -10,6 +10,14 @@ A Chrome extension that copies web page text in a format suitable for LLMs using
 2. Right-click and choose "Copy for LLM"
 3. Cleaned HTML will be copied to clipboard
 
+## Options
+
+Open the extension’s Options page to configure cleaning behavior:
+
+- Ignore Tags: Newline-separated tag names to remove (default: `style`, `script`, `link`, `meta`, `noscript`).
+- Keep Attributes: Newline-separated attributes to retain on elements (default: `href`, `src`, `alt`, `title`, `placeholder`).
+- Strip Whitespace: When enabled (default: off), trims text nodes and removes empty text nodes to minimize extraneous whitespace in the copied HTML.
+
 ## Development
 
 ### Package Extension

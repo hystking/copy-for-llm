@@ -6,13 +6,14 @@ chrome.runtime.onMessage.addListener(
     if (message.action === "copyCleanHTML") {
       // Load options from storage
       chrome.storage.sync
-        .get(["ignoreTags", "keepAttributes"])
+        .get(["ignoreTags", "keepAttributes", "stripWhitespace"])
         .then((result) =>
           navigator.clipboard.writeText(
             getCleanHTML(
               window.getSelection(),
               result.ignoreTags || DEFAULT_IGNORE_TAGS,
-              result.keepAttributes || DEFAULT_KEEP_ATTRIBUTES
+              result.keepAttributes || DEFAULT_KEEP_ATTRIBUTES,
+              result.stripWhitespace ?? DEFAULT_STRIP_WHITESPACE
             )
           )
         )

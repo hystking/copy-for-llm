@@ -11,12 +11,14 @@
  * @param {Selection} selection - ブラウザのSelection オブジェクト
  * @param {string[]} ignoreTags - 削除するタグのリスト
  * @param {string[]} keepAttributes - 維持する属性のリスト
+ * @param {boolean} stripWhitespaceEnabled - 空白削除を有効にするかどうか
  * @returns {string} クリーンアップされたHTML文字列、選択がない場合は空文字列
  */
 function getCleanHTML(
   /** @type {Selection | undefined | null} */ selection,
   /** @type {string[]} */ ignoreTags,
-  /** @type {string[]} */ keepAttributes
+  /** @type {string[]} */ keepAttributes,
+  /** @type {boolean} */ stripWhitespaceEnabled
 ) {
   if (selection == null) {
     return "";
@@ -29,7 +31,9 @@ function getCleanHTML(
   fakeContainer.appendChild(selection.getRangeAt(0).cloneContents());
 
   cleanNode(fakeContainer, ignoreTags, keepAttributes);
-  stripWhitespace(fakeContainer);
+  if (stripWhitespaceEnabled) {
+    stripWhitespace(fakeContainer);
+  }
 
   return fakeContainer.innerHTML.trim();
 }
