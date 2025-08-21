@@ -46,5 +46,33 @@ function cleanNode(
       cleanNode(children[i], ignoreTags, keepAttributes);
     }
   }
-  ``;
+}
+
+/**
+ * 空白や改行を取り除く
+ * @param {Node} node
+ */
+function stripWhitespace(/** @type {Node} */ node) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    const textNode = /** @type {Text} */ (node);
+    // テキストノードの内容を正規化（前後の空白を削除）
+    const cleanedText = textNode.textContent?.trim() || '';
+    if (cleanedText === '') {
+      // 空のテキストノードは削除
+      if (textNode.parentNode) {
+        textNode.parentNode.removeChild(textNode);
+      }
+    } else {
+      textNode.textContent = cleanedText;
+    }
+    return;
+  }
+
+  // 子ノードを再帰的に処理
+  if (node.hasChildNodes() && node.childNodes) {
+    const children = Array.from(node.childNodes);
+    for (let i = 0; i < children.length; i++) {
+      stripWhitespace(children[i]);
+    }
+  }
 }

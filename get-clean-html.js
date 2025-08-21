@@ -29,6 +29,7 @@ function getCleanHTML(
   fakeContainer.appendChild(selection.getRangeAt(0).cloneContents());
 
   cleanNode(fakeContainer, ignoreTags, keepAttributes);
+  stripWhitespace(fakeContainer);
 
   return fakeContainer.innerHTML.trim();
 }
