@@ -17,11 +17,13 @@ function cleanNode(
     }
     return;
   }
-  // ignoreTags に含まれるタグを削除
+  // ignoreTags に含まれるタグを削除（大文字小文字を区別しない）
+  const ignoreSet = normalizeList(ignoreTags);
+  const keepSet = normalizeList(keepAttributes);
   if (
     node.nodeType === Node.ELEMENT_NODE &&
     node.nodeName &&
-    ignoreTags.includes(node.nodeName.toLowerCase())
+    ignoreSet.includes(node.nodeName.toLowerCase())
   ) {
     if (node.parentNode) {
       node.parentNode.removeChild(node);
@@ -32,8 +34,12 @@ function cleanNode(
   if (node.nodeType === Node.ELEMENT_NODE) {
     const elem = /** @type {Element} */ (node);
     for (let i = elem.attributes.length - 1; i >= 0; i--) {
-      const attrName = elem.attributes[i].name;
-      if (!keepAttributes.includes(attrName)) {
+      const attrName = elem.attributes[i].name.toLowerCase();
+      // "data-*" のような前方一致ワイルドカードにも対応
+      const keep = keepSet.some((k) =>
+        k.endsWith("*") ? attrName.startsWith(k.slice(0, -1)) : k === attrName
+      );
+      if (!keep) {
         elem.removeAttribute(attrName);
       }
     }

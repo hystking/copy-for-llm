@@ -11,8 +11,8 @@ chrome.runtime.onMessage.addListener(
           navigator.clipboard.writeText(
             getCleanHTML(
               window.getSelection(),
-              result.ignoreTags || DEFAULT_IGNORE_TAGS,
-              result.keepAttributes || DEFAULT_KEEP_ATTRIBUTES,
+              result.ignoreTags ?? DEFAULT_IGNORE_TAGS,
+              result.keepAttributes ?? DEFAULT_KEEP_ATTRIBUTES,
               result.stripWhitespace ?? DEFAULT_STRIP_WHITESPACE
             )
           )

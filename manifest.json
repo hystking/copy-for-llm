@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Copy for LLM",
   "description": "A Chrome extension to copy clean HTML text for LLMs",
-  "version": "1.1",
+  "version": "1.2",
   "permissions": [
     "contextMenus",
     "activeTab",

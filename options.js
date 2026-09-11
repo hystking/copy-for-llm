@@ -45,15 +45,9 @@ document.getElementById("optionsForm")?.addEventListener("submit", (event) => {
   }
 
   // Parse textarea values into arrays (filter out empty lines)
-  const ignoreTags = ignoreTagsTextarea.value
-    .split("\n")
-    .map((tag) => tag.trim())
-    .filter((tag) => tag.length > 0);
+  const ignoreTags = normalizeList(ignoreTagsTextarea.value);
 
-  const keepAttributes = keepAttributesTextarea.value
-    .split("\n")
-    .map((attr) => attr.trim())
-    .filter((attr) => attr.length > 0);
+  const keepAttributes = normalizeList(keepAttributesTextarea.value);
 
   chrome.storage.sync
     .set({
